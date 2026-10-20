@@ -1,7 +1,7 @@
 package com.artillexstudios.axvouchers.voucher;
 
 import com.artillexstudios.axapi.items.WrappedItemStack;
-import com.artillexstudios.axapi.items.component.DataComponents;
+import com.artillexstudios.axapi.items.components.DataComponents;
 import com.artillexstudios.axapi.items.nbt.CompoundTag;
 import com.artillexstudios.axapi.libs.boostedyaml.block.implementation.Section;
 import com.artillexstudios.axapi.utils.ItemBuilder;
@@ -166,9 +166,9 @@ public class Voucher {
             UUID uuid = UUID.randomUUID();
             return AxVouchersPlugin.instance().handler().insertAntidupe(uuid, amount).thenApply(result -> {
                 return WrappedItemStack.edit(stack, wrapped -> {
-                    CompoundTag tag = wrapped.get(DataComponents.customData());
+                    CompoundTag tag = wrapped.get(DataComponents.CUSTOM_DATA);
                     tag.putUUID("axvouchers-uuid", uuid);
-                    wrapped.set(DataComponents.customData(), tag);
+                    wrapped.set(DataComponents.CUSTOM_DATA, tag);
                     return wrapped;
                 }).toBukkit();
             });
@@ -180,7 +180,7 @@ public class Voucher {
     private ItemStack getItemStack0(int amount, LinkedHashMap<String, String> placeholders) {
         ItemStack stack = this.itemStack.clone();
         WrappedItemStack.edit(stack, (item) -> {
-            CompoundTag tag = item.get(DataComponents.customData());
+            CompoundTag tag = item.get(DataComponents.CUSTOM_DATA);
             tag.putString("axvouchers-id", getId());
 
             if (placeholders != null && !placeholders.isEmpty()) {
@@ -192,7 +192,7 @@ public class Voucher {
                 builder.deleteCharAt(builder.length() - 1);
                 tag.putString("axvouchers-placeholders", builder.toString());
             }
-            item.set(DataComponents.customData(), tag);
+            item.set(DataComponents.CUSTOM_DATA, tag);
             return null;
         });
         stack.setAmount(amount);

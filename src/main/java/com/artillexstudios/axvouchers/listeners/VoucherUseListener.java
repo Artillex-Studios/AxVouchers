@@ -1,7 +1,7 @@
 package com.artillexstudios.axvouchers.listeners;
 
 import com.artillexstudios.axapi.items.WrappedItemStack;
-import com.artillexstudios.axapi.items.component.DataComponents;
+import com.artillexstudios.axapi.items.components.DataComponents;
 import com.artillexstudios.axapi.items.nbt.CompoundTag;
 import com.artillexstudios.axapi.scheduler.Scheduler;
 import com.artillexstudios.axapi.utils.Cooldown;
@@ -72,7 +72,7 @@ public class VoucherUseListener implements Listener {
         }
 
         WrappedItemStack wrappedItemStack = WrappedItemStack.wrap(item);
-        CompoundTag tag = wrappedItemStack.get(DataComponents.customData());
+        CompoundTag tag = wrappedItemStack.get(DataComponents.CUSTOM_DATA);
         Boolean using = tag.getBoolean("axvouchers-using");
         if (using != null && using) {
             return;
@@ -112,7 +112,7 @@ public class VoucherUseListener implements Listener {
         UUID uuid = Vouchers.getUUID(tag);
         ItemStack clone = item.clone();
         tag.putBoolean("axvouchers-using", true);
-        wrappedItemStack.set(DataComponents.customData(), tag);
+        wrappedItemStack.set(DataComponents.CUSTOM_DATA, tag);
 
         item.setAmount(0);
         if (Config.dupeProtection && !voucher.isStackable()) {
@@ -165,7 +165,7 @@ public class VoucherUseListener implements Listener {
             item.setAmount(clone.getAmount() - 1);
             voucher.doUse(player, tag);
             tag.remove("axvouchers-using");
-            wrappedItemStack.set(DataComponents.customData(), tag);
+            wrappedItemStack.set(DataComponents.CUSTOM_DATA, tag);
         }
     }
 
@@ -174,7 +174,7 @@ public class VoucherUseListener implements Listener {
         ItemStack item = event.getPlayer().getInventory().getItem(event.getHand());
         if (item == null || item.getType().isAir()) return;
         WrappedItemStack wrappedItemStack = WrappedItemStack.wrap(item);
-        CompoundTag tag = wrappedItemStack.get(DataComponents.customData());
+        CompoundTag tag = wrappedItemStack.get(DataComponents.CUSTOM_DATA);
         Boolean using = tag.getBoolean("axvouchers-using");
         if (using != null && using) {
             return;
@@ -207,7 +207,7 @@ public class VoucherUseListener implements Listener {
         UUID uuid = Vouchers.getUUID(tag);
         ItemStack clone = item.clone();
         tag.putBoolean("axvouchers-using", true);
-        wrappedItemStack.set(DataComponents.customData(), tag);
+        wrappedItemStack.set(DataComponents.CUSTOM_DATA, tag);
 
         item.setAmount(0);
         if (Config.dupeProtection && !voucher.isStackable()) {

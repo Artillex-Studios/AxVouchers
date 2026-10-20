@@ -1,12 +1,15 @@
 package com.artillexstudios.axvouchers.gui;
 
 import com.artillexstudios.axapi.items.WrappedItemStack;
-import com.artillexstudios.axapi.items.component.DataComponents;
-import com.artillexstudios.axapi.items.component.type.ItemLore;
 import com.artillexstudios.axapi.items.component.type.ProfileProperties;
+import com.artillexstudios.axapi.items.components.DataComponents;
+import com.artillexstudios.axapi.items.components.data.ItemLore;
 import com.artillexstudios.axapi.scheduler.Scheduler;
+import com.artillexstudios.axapi.utils.GameProfile;
 import com.artillexstudios.axapi.utils.ItemBuilder;
 import com.artillexstudios.axapi.utils.Pair;
+import com.artillexstudios.axapi.utils.PlayerSkin;
+import com.artillexstudios.axapi.utils.ResolvableProfile;
 import com.artillexstudios.axapi.utils.StringUtils;
 import com.artillexstudios.axvouchers.config.Messages;
 import com.artillexstudios.axvouchers.database.DataHandler;
@@ -30,6 +33,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.UUID;
 
 public final class VoucherLogGUI {
@@ -75,7 +79,7 @@ public final class VoucherLogGUI {
 
                 Material matched = Material.matchMaterial(type.toUpperCase(Locale.ENGLISH));
                 WrappedItemStack wrapped = WrappedItemStack.wrap(new ItemStack(matched == null ? Material.STONE : matched));
-                wrapped.set(DataComponents.customName(), voucher == null ? StringUtils.format(entry.type()) : voucher.nameCache().computeIfAbsent(entry.placeholders(), string -> {
+                wrapped.set(DataComponents.CUSTOM_NAME, voucher == null ? StringUtils.format(entry.type()) : voucher.nameCache().computeIfAbsent(entry.placeholders(), string -> {
                     TagResolver[] tagResolvers = new TagResolver[0];
                     if (!voucher.placeholders().isEmpty()) {
                         tagResolvers = Vouchers.tagResolvers(string);
@@ -87,7 +91,7 @@ public final class VoucherLogGUI {
                 if (voucher != null && voucher.getTexture() != null && matched == Material.PLAYER_HEAD) {
                     ProfileProperties properties = new ProfileProperties(NIL_UUID, "axvouchers");
                     properties.put("textures", new ProfileProperties.Property("textures", voucher.getTexture(), null));
-                    wrapped.set(DataComponents.profile(), properties);
+                    wrapped.set(DataComponents.PROFILE, new ResolvableProfile(new GameProfile("axapi", NIL_UUID, properties), new PlayerSkin.Patch(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty())));
                 }
 
                 List<Component> lore = new ArrayList<>();
@@ -98,11 +102,11 @@ public final class VoucherLogGUI {
                 }
 
                 lore.add(StringUtils.format("<white>Time: <#DC143C><time>", Placeholder.unparsed("time", format.format(entry.time()))));
-                lore.add(StringUtils.format("<white>UUID: <#DC143C><uuid>", Placeholder.unparsed("uuid", entry.uuid() instanceof  UUID uuid ? uuid.toString() : (String) entry.uuid())));
+                lore.add(StringUtils.format("<white>UUID: <#DC143C><uuid>", Placeholder.unparsed("uuid", entry.uuid() instanceof UUID uuid ? uuid.toString() : (String) entry.uuid())));
                 lore.add(StringUtils.format("<white>Remove reason: <#DC143C><reason>", Placeholder.unparsed("reason", entry.duped())));
                 lore.add(StringUtils.format("<white>ID: <#DC143C><id>", Placeholder.unparsed("id", String.valueOf(entry.id()))));
 
-                wrapped.set(DataComponents.lore(), new ItemLore(lore, List.of()));
+                wrapped.set(DataComponents.LORE, ItemLore.create(lore, List.of()));
                 gui.addItem(new GuiItem(wrapped.toBukkit()));
             }
 

@@ -2,7 +2,7 @@ package com.artillexstudios.axvouchers.command;
 
 import com.artillexstudios.axapi.AxPlugin;
 import com.artillexstudios.axapi.items.WrappedItemStack;
-import com.artillexstudios.axapi.items.component.DataComponents;
+import com.artillexstudios.axapi.items.components.DataComponents;
 import com.artillexstudios.axapi.utils.ContainerUtils;
 import com.artillexstudios.axapi.utils.StringUtils;
 import com.artillexstudios.axvouchers.command.argument.Arguments;
@@ -159,7 +159,7 @@ public final class VoucherCommand {
         voucher.getItemStack(amount, placeholders).thenAccept(itemStack -> {
             TagResolver[] tagResolvers = null;
             if (!voucher.placeholders().isEmpty()) {
-                tagResolvers = Vouchers.tagResolvers(Vouchers.placeholderString(WrappedItemStack.wrap(itemStack).get(DataComponents.customData())));
+                tagResolvers = Vouchers.tagResolvers(Vouchers.placeholderString(WrappedItemStack.wrap(itemStack).get(DataComponents.CUSTOM_DATA)));
             }
 
             TagResolver.Single amountPlaceholder = Placeholder.parsed("amount", String.valueOf(amount));
