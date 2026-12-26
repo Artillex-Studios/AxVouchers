@@ -1,6 +1,6 @@
 plugins {
     id("java")
-    id("io.github.goooler.shadow") version "8.1.7"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.artillexstudios.axvouchers"
@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.artillexstudios.axapi:axapi:2.2.0-DEV-NEW-VERSION-8")
+    implementation("com.artillexstudios.axapi:axapi:2.3.0-DEV-NEW-VERSION-19:all")
     implementation("dev.jorel:commandapi-paper-shade:12.1.0")
     compileOnly("dev.triumphteam:triumph-gui:3.1.7")
     compileOnly("com.h2database:h2:2.3.232")
