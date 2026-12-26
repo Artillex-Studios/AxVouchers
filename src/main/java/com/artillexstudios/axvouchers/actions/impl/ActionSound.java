@@ -20,6 +20,10 @@ public class ActionSound extends Action {
 
     @Override
     public void run(Player player, Voucher voucher, String arguments, Pair<String, String>[] placeholders) {
+        for (Pair<String, String> placeholder : placeholders) {
+            arguments = arguments.replace(placeholder.getKey(), placeholder.getValue());
+        }
+
         String[] split = arguments.split(",");
         if (split.length != 3) {
             log.warn("You need to add {} to fix the sound!", split.length == 1 ? "the volume parameter, separating it from the sound name with a , and the pitch parameter, separating it from the volume with a ," : split.length == 2 ? "the pitch parameter, separating it from the volume with a ," : "");

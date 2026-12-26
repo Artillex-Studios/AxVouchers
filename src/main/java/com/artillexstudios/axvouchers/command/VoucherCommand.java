@@ -122,11 +122,11 @@ public final class VoucherCommand {
                         .then(new PlayerProfileArgument("player")
                                 .executesPlayer(context -> {
                                     Player sender = context.sender();
-                                    PlayerProfile user = context.args().getByClass("player", PlayerProfile.class);
-                                    if (user == null) {
+                                    List<PlayerProfile> user = context.args().getUnchecked("player");
+                                    if (user == null || user.isEmpty()) {
                                         return;
                                     }
-                                    UUID uuid = user.getId();
+                                    UUID uuid = user.getFirst().getId();
                                     if (uuid == null) {
                                         return;
                                     }

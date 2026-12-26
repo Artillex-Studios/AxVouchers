@@ -19,7 +19,6 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -155,6 +154,8 @@ public class VoucherUseListener implements Listener {
             if ((voucher.isConfirm() && confirm == null) || (voucher.isConfirm() && !Objects.equals(confirm, voucher.getId()))) {
                 player.sendMessage(StringUtils.formatToString(Messages.PREFIX + Messages.CONFIRM, Placeholder.parsed("name", MiniMessage.miniMessage().serialize(StringUtils.format(voucher.getName(), resolvers)))));
                 CONFIRM.put(player.getUniqueId(), voucher.getId());
+                tag.remove("axvouchers-using");
+                wrappedItemStack.set(DataComponents.CUSTOM_DATA, tag);
                 item.setAmount(clone.getAmount());
                 return;
             }
@@ -164,6 +165,9 @@ public class VoucherUseListener implements Listener {
             COOLDOWN.addCooldown(player.getUniqueId() + "-" + voucher.getId(), Duration.ofSeconds(voucher.getCooldown()).toMillis());
             item.setAmount(clone.getAmount() - 1);
             voucher.doUse(player, tag);
+            tag.remove("axvouchers-using");
+            wrappedItemStack.set(DataComponents.CUSTOM_DATA, tag);
+        } else {
             tag.remove("axvouchers-using");
             wrappedItemStack.set(DataComponents.CUSTOM_DATA, tag);
         }

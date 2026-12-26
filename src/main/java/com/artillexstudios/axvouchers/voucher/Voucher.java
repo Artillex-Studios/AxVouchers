@@ -6,6 +6,7 @@ import com.artillexstudios.axapi.items.nbt.CompoundTag;
 import com.artillexstudios.axapi.libs.boostedyaml.block.implementation.Section;
 import com.artillexstudios.axapi.utils.ItemBuilder;
 import com.artillexstudios.axapi.utils.Pair;
+import com.artillexstudios.axapi.utils.UncheckedUtils;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
 import com.artillexstudios.axvouchers.AxVouchersPlugin;
 import com.artillexstudios.axvouchers.actions.Actions;
@@ -31,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Voucher {
     private final String id;
     private final Section section;
-    private final HashMap<String, ItemStack> items = new HashMap<>();
+    private final HashMap<String, Map<Object, Object>> items = new HashMap<>();
     private final List<String> requirements = new ArrayList<>();
     private final List<String> actions = new ArrayList<>();
     private final List<String> placeholders = new ArrayList<>();
@@ -87,7 +88,7 @@ public class Voucher {
         items.clear();
         section.getOptionalMapList("items").ifPresent(list -> {
             for (Map<?, ?> map1 : list) {
-                items.put(map1.get("id").toString(), ItemBuilder.create((Map<Object, Object>) map1).get());
+                items.put(map1.get("id").toString(), UncheckedUtils.unsafeCast(map1));
             }
         });
 
@@ -199,8 +200,12 @@ public class Voucher {
         return stack;
     }
 
-    public ItemStack getItem(String id) {
-        return items.get(id);
+    public ItemStack getItem(String id, Pair<String, String>[] placeholders) {
+        Map<String, String> placeholderMap = new HashMap<>();
+        for (Pair<String, String> placeholder : placeholders) {
+            placeholderMap.put(placeholder.getKey().replace("<", "").replace(">", ""), placeholder.getValue());
+        }
+        return ItemBuilder.create(items.get(id), placeholderMap).get();
     }
 
     public String getName() {
