@@ -1,5 +1,7 @@
 package com.artillexstudios.axvouchers.listeners;
 
+import com.artillexstudios.axapi.items.WrappedItemStack;
+import com.artillexstudios.axapi.items.components.DataComponents;
 import com.artillexstudios.axvouchers.voucher.Voucher;
 import com.artillexstudios.axvouchers.voucher.Vouchers;
 import org.bukkit.event.EventHandler;
@@ -14,7 +16,7 @@ public class CraftListener implements Listener {
         for (ItemStack item : event.getInventory().getMatrix()) {
             if (item == null || item.getType().isAir()) continue;
 
-            Voucher voucher = Vouchers.fromItem(item);
+            Voucher voucher = Vouchers.fromItem(WrappedItemStack.wrap(item).get(DataComponents.CUSTOM_DATA));
             if (voucher != null) {
                 event.getInventory().setResult(null);
             }
