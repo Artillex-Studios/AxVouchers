@@ -8,6 +8,7 @@ import com.artillexstudios.axapi.database.impl.MySQLDatabaseType;
 import com.artillexstudios.axapi.database.impl.SQLiteDatabaseType;
 import com.artillexstudios.axapi.dependencies.DependencyManagerWrapper;
 import com.artillexstudios.axapi.items.PacketItemModifier;
+import com.artillexstudios.axapi.metrics.AxMetrics;
 import com.artillexstudios.axapi.utils.featureflags.FeatureFlags;
 import com.artillexstudios.axvouchers.command.VoucherCommand;
 import com.artillexstudios.axvouchers.config.Config;
@@ -20,6 +21,7 @@ import com.artillexstudios.axvouchers.listeners.VoucherUseListener;
 import com.artillexstudios.axvouchers.voucher.VoucherItemModifier;
 import com.artillexstudios.axvouchers.voucher.Vouchers;
 import dev.jorel.commandapi.CommandAPI;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 
 public class AxVouchersPlugin extends AxPlugin {
@@ -69,6 +71,8 @@ public class AxVouchersPlugin extends AxPlugin {
             PacketItemModifier.registerModifierListener(new VoucherItemModifier());
         }
 
+        new Metrics(this, 36319);
+        new AxMetrics(this, 64).start();
         loadCommands();
     }
 

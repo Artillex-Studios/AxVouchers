@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.artillexstudios.axvouchers"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
     mavenCentral()
@@ -19,6 +19,7 @@ repositories {
 dependencies {
     implementation("com.artillexstudios.axapi:axapi:2.3.0-DEV-NEW-VERSION-19:all")
     implementation("dev.jorel:commandapi-paper-shade:12.1.0")
+    implementation("org.bstats:bstats-bukkit:3.0.2")
     compileOnly("dev.triumphteam:triumph-gui:3.1.7")
     compileOnly("com.h2database:h2:2.3.232")
     compileOnly("com.zaxxer:HikariCP:5.0.1")
@@ -44,6 +45,7 @@ tasks {
         relocate("dev.jorel.commandapi", "com.artillexstudios.axvouchers.libs.commandapi")
         relocate("dev.triumphteam", "com.artillexstudios.axvouchers.libs.triumphgui")
         relocate("com.zaxxer", "com.artillexstudios.axvouchers.libs.hikaricp")
+        relocate("org.bstats", "com.artillexstudios.axvouchers.libs.bstats")
         relocate("org.h2", "com.artillexstudios.axvouchers.libs.h2")
     }
 
